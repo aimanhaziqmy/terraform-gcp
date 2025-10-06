@@ -1,0 +1,72 @@
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+  <title>My Simple Blog</title>
+  <style>
+    /* CSS styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 20px;
+    }
+    nav {
+      background-color: #f2f2f2;
+      padding: 10px;
+    }
+    nav a {
+      color: #333;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+    main {
+      padding: 20px;
+    }
+    footer {
+      background-color: #f2f2f2;
+      padding: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Simple Blog</h1>
+  </header>
+  <nav>
+    <a href="#post1">Post 1</a>
+    <a href="#post2">Post 2</a>
+  </nav>
+  <main>
+    <h2 id="post1">Post 1</h2>
+    <p>This is the content of Post 1.</p>
+    <h2 id="post2">Post 2</h2>
+    <p>This is the content of Post 2.</p>
+  </main>
+  <footer>
+    <p>&copy; 2022 My Simple Blog</p>
+  </footer>
+  <script>
+    // JavaScript code
+    document.addEventListener("DOMContentLoaded", function() {
+      const posts = document.querySelectorAll("h2");
+      posts.forEach(function(post) {
+        post.addEventListener("click", function() {
+          const postId = this.id;
+          const postContent = document.getElementById(postId + "Content");
+          if (postContent.style.display === "none") {
+            postContent.style.display = "block";
+          } else {
+            postContent.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
